@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gul Ahmed — Social Media, Automation & Growth</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root{
+  --bg:#08080b;
+  --surface: rgba(255,255,255,0.035);
+  --surface-hi: rgba(255,255,255,0.06);
+  --line: rgba(255,255,255,0.09);
+  --ink:#f4f4f6;
+  --muted:#9a9aa4;
+  --violet:#6d5efc;
+  --violet-2:#a855f7;
+  --cyan:#00d4ff;
+  --gold:#d4af6a;
+  --radius:20px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(109,94,252,0.16), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(0,212,255,0.08), transparent 60%);
+  background-repeat:no-repeat;
+}
+img{max-width:100%; display:block;}
+a{color:inherit;}
+@media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important;} }
+
+[contenteditable="true"]{outline:none; border-radius:4px;}
+[contenteditable="true"]:hover{background:rgba(109,94,252,0.12);}
+[contenteditable="true"]:focus{background:rgba(109,94,252,0.18); box-shadow:0 0 0 1px var(--violet);}
+
+.grad-text{
+  background:linear-gradient(115deg,#fff,var(--violet-2) 55%,var(--cyan));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+[data-cat="ads"]{ --cat: var(--violet); }
+[data-cat="auto"]{ --cat: var(--cyan); }
+[data-cat="community"]{ --cat: var(--gold); }
+[data-cat="ops"]{ --cat: var(--violet-2); }
+
+/* editor bar */
+#toolbar{
+  position:sticky; top:0; z-index:80; display:flex; justify-content:space-between; align-items:center;
+  gap:12px; padding:12px 28px; background:rgba(8,8,11,0.85); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); flex-wrap:wrap;
+}
+#toolbar .label{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted);}
+.btn{font-family:'Inter'; font-weight:600; font-size:13px; border:1px solid var(--line); background:var(--surface); color:var(--ink); padding:9px 16px; border-radius:10px; cursor:pointer;}
+.btn:hover{background:var(--surface-hi);}
+.btn.primary{background:linear-gradient(120deg,var(--violet),var(--violet-2)); color:#fff; border:none; box-shadow:0 10px 24px -10px rgba(109,94,252,0.6);}
+#instructionBar{padding:9px 28px; font-size:12.5px; color:var(--muted); background:rgba(255,255,255,0.02); border-bottom:1px solid var(--line);}
+#instructionBar b{color:var(--ink);}
+
+/* nav */
+header.site{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between;
+  padding:20px 40px; max-width:1240px; margin:0 auto; backdrop-filter:blur(10px);
+}
+.logo{font-family:'Sora',sans-serif; font-weight:800; font-size:19px; letter-spacing:-0.02em; display:flex; align-items:center; gap:9px;}
+.logo .dot{width:9px; height:9px; border-radius:50%; background:linear-gradient(120deg,var(--violet),var(--cyan)); box-shadow:0 0 12px var(--violet); display:inline-block;}
+nav.links{display:flex; gap:32px; font-size:14px; font-weight:500;}
+nav.links a{text-decoration:none; color:var(--muted);}
+nav.links a:hover{color:var(--ink);}
+.cta-pill{
+  font-family:'Sora'; font-weight:600; font-size:13.5px; color:#fff;
+  background:linear-gradient(120deg,var(--violet),var(--violet-2));
+  padding:11px 22px; border-radius:30px; text-decoration:none; white-space:nowrap;
+  box-shadow:0 10px 24px -10px rgba(109,94,252,0.6);
+}
+
+/* hero */
+.hero{max-width:1240px; margin:0 auto; padding:70px 40px 40px; text-align:center; position:relative;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:11.5px;
+  letter-spacing:0.1em; text-transform:uppercase; color:var(--cyan);
+  background:rgba(0,212,255,0.06); border:1px solid rgba(0,212,255,0.25);
+  padding:7px 15px; border-radius:20px; margin-bottom:28px;
+}
+h1.headline{
+  font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(36px,5.8vw,64px); line-height:1.06;
+  letter-spacing:-0.02em; max-width:900px; margin:0 auto 22px;
+}
+p.subhead{max-width:600px; margin:0 auto 34px; color:var(--muted); font-size:16.5px; line-height:1.65;}
+.hero-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+.btn-solid{
+  font-family:'Sora'; font-weight:700; font-size:14.5px; color:#fff;
+  background:linear-gradient(120deg,var(--violet),var(--violet-2));
+  padding:16px 30px; border-radius:30px; text-decoration:none; box-shadow:0 16px 32px -12px rgba(109,94,252,0.55);
+}
+.btn-outline{
+  font-family:'Sora'; font-weight:700; font-size:14.5px; background:var(--surface); color:var(--ink);
+  border:1px solid var(--line); padding:16px 30px; border-radius:30px; text-decoration:none;
+}
+
+.stats{
+  max-width:980px; margin:64px auto 0; padding:0 40px; display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.stat{padding:28px 10px; text-align:center; border-right:1px solid var(--line);}
+.stat:last-child{border-right:none;}
+.stat .num{font-family:'Sora',sans-serif; font-weight:800; font-size:36px;}
+.stat:nth-child(1) .num{color:var(--violet-2);}
+.stat:nth-child(2) .num{color:var(--cyan);}
+.stat:nth-child(3) .num{color:var(--gold);}
+.stat:nth-child(4) .num{color:#fff;}
+.stat .lbl{font-size:12.5px; color:var(--muted); margin-top:5px;}
+
+/* banner */
+.banner{max-width:980px; margin:64px auto; padding:1px; border-radius:26px; background:linear-gradient(120deg, rgba(109,94,252,0.6), rgba(0,212,255,0.35), rgba(212,175,106,0.4));}
+.banner-inner{
+  background:#0c0c11; border-radius:25px; padding:36px 38px;
+  display:flex; flex-wrap:wrap; gap:30px; align-items:center; justify-content:space-between;
+}
+.banner-left{max-width:430px;}
+.banner-tag{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:10px; color:var(--gold);}
+.banner h3{font-family:'Sora'; font-size:22px; margin:0 0 10px; font-weight:700;}
+.banner p{color:var(--muted); font-size:13.5px; line-height:1.6; margin:0;}
+.banner-stats{display:flex; gap:28px; flex-wrap:wrap;}
+.banner-stat .num{font-family:'Sora'; font-weight:800; font-size:27px;}
+.banner-stat:nth-child(1) .num{color:var(--cyan);}
+.banner-stat:nth-child(2) .num{color:var(--violet-2);}
+.banner-stat:nth-child(3) .num{color:var(--gold);}
+.banner-stat .lbl{font-size:11.5px; color:var(--muted); margin-top:3px;}
+
+section{max-width:1240px; margin:0 auto; padding:80px 40px;}
+.section-head{text-align:center; max-width:640px; margin:0 auto 46px;}
+.section-tag{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--cyan); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px;}
+h2.section-title{font-family:'Sora'; font-weight:800; font-size:clamp(28px,3.6vw,38px); margin:0 0 14px; letter-spacing:-0.01em;}
+.section-desc{color:var(--muted); font-size:15px; line-height:1.6;}
+
+/* services */
+.services-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:20px;}
+.service-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px 24px; transition:transform .18s, border-color .18s, background .18s;}
+.service-card:hover{transform:translateY(-4px); border-color:rgba(109,94,252,0.4); background:var(--surface-hi);}
+.service-icon{width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:19px; margin-bottom:18px;}
+.service-card:nth-child(1) .service-icon{background:rgba(109,94,252,0.15);}
+.service-card:nth-child(2) .service-icon{background:rgba(0,212,255,0.13);}
+.service-card:nth-child(3) .service-icon{background:rgba(212,175,106,0.15);}
+.service-card:nth-child(4) .service-icon{background:rgba(168,85,247,0.15);}
+.service-card:nth-child(5) .service-icon{background:rgba(109,94,252,0.15);}
+.service-card h4{font-family:'Sora'; font-size:16.5px; margin:0 0 9px;}
+.service-card p{font-size:13px; color:var(--muted); line-height:1.55; margin:0;}
+
+/* portfolio */
+.tabs{display:flex; justify-content:center; gap:8px; margin-bottom:40px; flex-wrap:wrap;}
+.tab-btn{font-family:'Sora'; font-weight:600; font-size:13px; background:var(--surface); border:1px solid var(--line); padding:10px 19px; border-radius:20px; cursor:pointer; color:var(--muted);}
+.tab-btn.active{background:linear-gradient(120deg,var(--violet),var(--violet-2)); color:#fff; border-color:transparent; box-shadow:0 10px 24px -12px rgba(109,94,252,0.6);}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:24px;}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:transform .18s, box-shadow .18s, border-color .18s;}
+.card:hover{transform:translateY(-5px); box-shadow:0 24px 50px -22px var(--cat,var(--violet)); border-color:var(--cat,var(--violet));}
+.card-top{display:flex; align-items:center; gap:9px; padding:11px 14px; border-bottom:1px solid var(--line);}
+.dots{display:flex; gap:5px;}
+.dots span{width:7px; height:7px; border-radius:50%; background:var(--cat,var(--violet)); opacity:0.75;}
+.card-tag{font-family:'JetBrains Mono',monospace; font-weight:600; font-size:10.5px; color:var(--cat,var(--violet)); background:color-mix(in srgb, var(--cat,var(--violet)) 15%, transparent); padding:4px 10px; border-radius:20px; flex:1; max-width:fit-content;}
+.star-btn{width:21px; height:21px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:11px; cursor:pointer;}
+.card.featured .star-btn{background:var(--gold); color:#111; border-color:var(--gold);}
+.card.featured{border-color:var(--gold); box-shadow:0 0 0 1px var(--gold);}
+.card-del{width:21px; height:21px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer;}
+.card-del:hover{color:#f87171; border-color:#f87171;}
+.shot{aspect-ratio:16/10; background:#0c0c11; overflow:hidden; cursor:pointer; position:relative;}
+.shot img{width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .4s;}
+.card:hover .shot img{transform:scale(1.04);}
+.shot-placeholder{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:12px;}
+.shot.has-img .shot-placeholder{display:none;}
+.card-body{padding:18px 20px 20px;}
+.card-title{font-family:'Sora'; font-weight:700; font-size:15px; margin:0 0 7px;}
+.card-note{font-size:12.5px; color:var(--muted); line-height:1.5;}
+.add-card{aspect-ratio:16/11; min-height:220px; border:1.5px dashed var(--line); border-radius:var(--radius); display:flex; align-items:center; justify-content:center; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:12.5px; cursor:pointer; text-align:center;}
+.add-card:hover{border-color:var(--violet); color:var(--violet-2);}
+.hide{display:none !important;}
+.loadmore-wrap{text-align:center; margin-top:40px;}
+
+/* testimonials */
+.test-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
+.test-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px; position:relative; overflow:hidden;}
+.test-card::before{content:'"'; position:absolute; top:-22px; right:14px; font-family:'Sora'; font-weight:800; font-size:90px; color:var(--violet); opacity:0.14;}
+.test-card:nth-child(2)::before{color:var(--cyan);}
+.test-card:nth-child(3)::before{color:var(--gold);}
+.test-quote{font-size:13.5px; line-height:1.6; color:var(--ink); margin-bottom:16px; position:relative;}
+.test-name{font-family:'Sora'; font-weight:700; font-size:14px;}
+.test-role{font-size:11.5px; color:var(--muted);}
+.test-del{float:right; width:20px; height:20px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer;}
+.add-test{border:1.5px dashed var(--line); border-radius:var(--radius); display:flex; align-items:center; justify-content:center; min-height:150px; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:12.5px; cursor:pointer; text-align:center;}
+.add-test:hover{border-color:var(--violet); color:var(--violet-2);}
+
+/* CTA / contact */
+.cta-block{
+  background:radial-gradient(circle at 15% 0%, rgba(109,94,252,0.45), transparent 55%),
+             radial-gradient(circle at 90% 20%, rgba(0,212,255,0.25), transparent 55%),
+             #0c0c11;
+  border:1px solid var(--line); border-radius:28px; padding:58px 40px; text-align:center;
+}
+.cta-block h2{font-family:'Sora'; font-weight:800; font-size:clamp(24px,3.2vw,34px); margin:0 0 14px;}
+.cta-block p{color:var(--muted); max-width:480px; margin:0 auto 28px; font-size:14.5px;}
+.contact-form{max-width:520px; margin:36px auto 0; display:grid; gap:12px; text-align:left;}
+.contact-form input, .contact-form textarea{
+  width:100%; padding:13px 15px; border-radius:12px; border:1px solid var(--line);
+  background:rgba(255,255,255,0.04); color:#fff; font-family:'Inter'; font-size:13.5px;
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder{color:#7a7a86;}
+.contact-form button{
+  font-family:'Sora'; font-weight:700; font-size:14px; color:#fff;
+  background:linear-gradient(120deg,var(--violet),var(--violet-2));
+  border:none; padding:15px; border-radius:12px; cursor:pointer; box-shadow:0 14px 28px -12px rgba(109,94,252,0.6);
+}
+
+/* marquee */
+.marquee-wrap{overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 0; background:rgba(255,255,255,0.015);}
+.marquee{display:flex; gap:36px; white-space:nowrap; width:max-content; animation:scroll 26s linear infinite;}
+@keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.marquee span{font-family:'Sora'; font-weight:600; font-size:14px; color:var(--muted); display:flex; align-items:center; gap:12px;}
+.marquee span::after{content:''; width:6px; height:6px; border-radius:50%; background:var(--violet);}
+.marquee span:nth-child(2n)::after{background:var(--cyan);}
+.marquee span:nth-child(3n)::after{background:var(--gold);}
+
+/* footer */
+footer{max-width:1240px; margin:0 auto; padding:60px 40px 40px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; position:relative;}
+footer::before{content:''; position:absolute; top:0; left:40px; right:40px; height:1px; background:linear-gradient(90deg,var(--violet),var(--cyan),var(--gold));}
+footer h5{font-family:'Sora'; font-size:13.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:0 0 14px;}
+footer ul{list-style:none; padding:0; margin:0; display:grid; gap:9px; font-size:14px;}
+footer ul a{text-decoration:none; color:var(--muted);}
+footer ul a:hover{color:var(--ink);}
+.foot-bottom{max-width:1240px; margin:0 auto; padding:20px 40px 50px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line);}
+.social-row{display:flex; gap:16px;}
+</style>
+</head>
+<body>
+
+<div id="toolbar" class="editor-only">
+  <span class="label">Portfolio Builder — Edit Mode</span>
+  <div style="display:flex; gap:10px;">
+    <button class="btn" id="printBtn">Print / Save as PDF</button>
+    <button class="btn primary" id="exportBtn">Export finished page</button>
+  </div>
+</div>
+<div id="instructionBar" class="editor-only">
+  <b>How to use:</b> Click any text to edit it, click any dashboard tile to upload/replace a screenshot, use <b>★</b> to feature a card, and <b>+</b> tiles to add more portfolio pieces or testimonials. When done, click <b>Export finished page</b> for a clean client-ready file — your real screenshots are pre-loaded below.
+</div>
+
+<header class="site">
+  <div class="logo"><span class="dot"></span><span contenteditable="true">Gul Ahmed</span></div>
+  <nav class="links">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="cta-pill" href="#" contenteditable="true">Hire me on Upwork</a>
+</header>
+
+<section class="hero" style="padding-top:30px;">
+  <div class="eyebrow">● Available for new projects</div>
+  <h1 class="headline" contenteditable="true">Helping brands build a social presence that actually <span class="grad-text">converts</span></h1>
+  <p class="subhead" contenteditable="true">I run paid ads, marketing automation, community growth, and content operations end-to-end — with real dashboard results to back it up, not just claims.</p>
+  <div class="hero-ctas">
+    <a class="btn-solid" href="#portfolio" contenteditable="true">View My Work</a>
+    <a class="btn-outline" href="#contact" contenteditable="true">Book a Call</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num" contenteditable="true">5+</div><div class="lbl" contenteditable="true">Years Experience</div></div>
+    <div class="stat"><div class="num" contenteditable="true">80+</div><div class="lbl" contenteditable="true">Projects Completed</div></div>
+    <div class="stat"><div class="num" contenteditable="true">40+</div><div class="lbl" contenteditable="true">Satisfied Clients</div></div>
+    <div class="stat"><div class="num" contenteditable="true">4.9★</div><div class="lbl" contenteditable="true">Average Rating</div></div>
+  </div>
+</section>
+
+<div style="max-width:1240px; margin:0 auto; padding:0 40px;">
+  <div class="banner">
+   <div class="banner-inner">
+    <div class="banner-left">
+      <div class="banner-tag">Proven Track Record</div>
+      <h3 contenteditable="true">Real results across paid ads, automation & community</h3>
+      <p contenteditable="true">From a $24K TikTok ad spend case study to CRM automation and Discord community management — every number below comes from an actual client dashboard.</p>
+    </div>
+    <div class="banner-stats">
+      <div class="banner-stat"><div class="num" contenteditable="true">19.6M+</div><div class="lbl" contenteditable="true">Ad impressions</div></div>
+      <div class="banner-stat"><div class="num" contenteditable="true">$24K+</div><div class="lbl" contenteditable="true">Ad spend managed</div></div>
+      <div class="banner-stat"><div class="num" contenteditable="true">86.8K</div><div class="lbl" contenteditable="true">Peak follower growth</div></div>
+    </div>
+   </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="section-head">
+    <div class="section-tag">What I Do</div>
+    <h2 class="section-title" contenteditable="true">Growth & Digital Solutions</h2>
+    <p class="section-desc" contenteditable="true">From paid ads to automation to community — a full toolkit to grow your brand online.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">📈</div><h4 contenteditable="true">Paid Ads Management</h4><p contenteditable="true">Meta & TikTok ad campaigns — targeting, creative testing, and spend optimization for measurable ROI.</p></div>
+    <div class="service-card"><div class="service-icon">⚙️</div><h4 contenteditable="true">AI Agent Automation</h4><p contenteditable="true">n8n, Zapier, Make, and Claude/OpenAI-powered workflows that save hours of manual work every week.</p></div>
+    <div class="service-card"><div class="service-icon">💬</div><h4 contenteditable="true">Community Management</h4><p contenteditable="true">Discord & Reddit community building, moderation, and engagement for Web3 and gaming brands.</p></div>
+    <div class="service-card"><div class="service-icon">🛠️</div><h4 contenteditable="true">WordPress & Shopify Dev</h4><p contenteditable="true">Custom builds, theme edits, and storefront setups that convert visitors into customers.</p></div>
+    <div class="service-card"><div class="service-icon">✉️</div><h4 contenteditable="true">CRM & Email Automation</h4><p contenteditable="true">HubSpot and Klaviyo flows — welcome series, abandoned cart, and win-back automations, fully built.</p></div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="section-head">
+    <div class="section-tag">Selected Work</div>
+    <h2 class="section-title" contenteditable="true">Explore My Portfolio</h2>
+    <p class="section-desc" contenteditable="true">Real dashboards from real client accounts I've managed.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-filter="all">All</button>
+    <button class="tab-btn" data-filter="ads">Paid Ads</button>
+    <button class="tab-btn" data-filter="auto">Automation</button>
+    <button class="tab-btn" data-filter="community">Community</button>
+    <button class="tab-btn" data-filter="ops">Ops</button>
+  </div>
+
+  <div class="grid" id="portfolioGrid">
+
+    <div class="card" data-cat="ads">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Paid Ads</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/TikTok_Adds.png" alt="TikTok Ads dashboard"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">TikTok Ads — $24K Spend Case Study</div><div class="card-note" contenteditable="true">19.6M impressions · 6.46% CTR · $0.28 CPC</div></div>
+    </div>
+
+    <div class="card" data-cat="ads">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Paid Ads</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/Facebook_Add_Management.png" alt="Facebook Ads Manager dashboard"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Facebook Ads Management</div><div class="card-note" contenteditable="true">67 purchases · $3.41 per purchase</div></div>
+    </div>
+
+    <div class="card" data-cat="ads">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Organic Growth</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/Instagram_Growth_2.png" alt="Instagram growth before and after"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Instagram Growth — Thrift Store Brand</div><div class="card-note" contenteditable="true">36.3K → 86.8K followers</div></div>
+    </div>
+
+    <div class="card" data-cat="auto">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Automation</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/KlavioWork.png" alt="Klaviyo flows dashboard"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Klaviyo Email Flow Automation</div><div class="card-note" contenteditable="true">8 live flows — welcome, cart, winback & more</div></div>
+    </div>
+
+    <div class="card" data-cat="community">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Community</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/Discord_Ugoki_NFT_Manager.png" alt="Discord community management"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Discord Community & NFT Management</div><div class="card-note" contenteditable="true">Announcements, engagement & bot workflows</div></div>
+    </div>
+
+    <div class="card" data-cat="ops">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">CRM & Ops</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/Admin_At_HUb_spot.png" alt="HubSpot CRM contacts"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">HubSpot CRM Management</div><div class="card-note" contenteditable="true">398 contacts organized & tracked</div></div>
+    </div>
+
+    <div class="card hide more-item" data-cat="ads">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Paid Ads</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/FacebookInsta_Add_management.png" alt="Meta ads reporting"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Meta Ads Reporting & Optimization</div><div class="card-note" contenteditable="true">Cross-platform Facebook & Instagram ad performance</div></div>
+    </div>
+
+    <div class="card hide more-item" data-cat="ads">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Organic Growth</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/Instagram_Growth.png" alt="Instagram growth before and after art gallery"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Instagram Growth — Art Gallery Account</div><div class="card-note" contenteditable="true">1,926 → 7,283 followers</div></div>
+    </div>
+
+    <div class="card hide more-item" data-cat="auto">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Lead Gen</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/LeadGeneration-Content_Architecture.png" alt="Lead generation architecture spreadsheet"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Lead Generation & Outreach Architecture</div><div class="card-note" contenteditable="true">25+ companies mapped for cold outreach</div></div>
+    </div>
+
+    <div class="card hide more-item" data-cat="ops">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Content Ops</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/Content_Planing_Chart.png" alt="Content planning tracker"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Content Planning & Outreach Tracker</div><div class="card-note" contenteditable="true">Full campaign pipeline across dozens of accounts</div></div>
+    </div>
+
+    <div class="card hide more-item" data-cat="ops">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Executive Support</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/Exective_Assistance.png" alt="Executive assistant work"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Executive Assistant — Ops Support</div><div class="card-note" contenteditable="true">Inbox, contacts & customer service, first point of contact</div></div>
+    </div>
+
+    <div class="card hide more-item" data-cat="community">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Community</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot has-img"><img src="assets/portfolio/Screenshot__186_.png" alt="Reddit community management"><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Reddit & Discord Moderation — Indie Game</div><div class="card-note" contenteditable="true">1.3K members · Top 20% ranked community</div></div>
+    </div>
+
+    <div class="add-card editor-only">+ Add portfolio card</div>
+  </div>
+
+  <div class="loadmore-wrap"><button class="btn-outline" id="loadMoreBtn" style="cursor:pointer;">Load More</button></div>
+</section>
+
+<section id="testimonials">
+  <div class="section-head">
+    <div class="section-tag">Client Feedback</div>
+    <h2 class="section-title" contenteditable="true">What Clients Say</h2>
+    <p class="section-desc" contenteditable="true">Add your own real client reviews below — these are placeholders for you to fill in.</p>
+  </div>
+  <div class="test-grid" id="testGrid">
+    <div class="test-card"><button class="test-del editor-only">×</button><div class="test-quote" contenteditable="true">"Add a real client quote here — what they said about working with you."</div><div class="test-name" contenteditable="true">Client Name</div><div class="test-role" contenteditable="true">Project / Platform</div></div>
+    <div class="test-card"><button class="test-del editor-only">×</button><div class="test-quote" contenteditable="true">"Add a real client quote here — what they said about working with you."</div><div class="test-name" contenteditable="true">Client Name</div><div class="test-role" contenteditable="true">Project / Platform</div></div>
+    <div class="test-card"><button class="test-del editor-only">×</button><div class="test-quote" contenteditable="true">"Add a real client quote here — what they said about working with you."</div><div class="test-name" contenteditable="true">Client Name</div><div class="test-role" contenteditable="true">Project / Platform</div></div>
+    <div class="add-test editor-only">+ Add testimonial</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cta-block">
+    <h2 contenteditable="true">Let's work on a project together</h2>
+    <p contenteditable="true">Tell me a bit about what you need — I'll get back to you within a day.</p>
+    <form class="contact-form" onsubmit="return false;">
+      <input type="text" placeholder="Name">
+      <input type="email" placeholder="Email Address">
+      <input type="text" placeholder="Phone Number">
+      <textarea rows="3" placeholder="Message"></textarea>
+      <button type="submit" contenteditable="true">Submit</button>
+    </form>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span contenteditable="true">Social Media Management</span>
+    <span contenteditable="true">AI Agent Automation</span>
+    <span contenteditable="true">Paid Ads Management</span>
+    <span contenteditable="true">WordPress Development</span>
+    <span contenteditable="true">Shopify Development</span>
+    <span contenteditable="true">Discord Community</span>
+    <span contenteditable="true">Email Automation</span>
+    <span contenteditable="true">Social Media Management</span>
+    <span contenteditable="true">AI Agent Automation</span>
+    <span contenteditable="true">Paid Ads Management</span>
+    <span contenteditable="true">WordPress Development</span>
+    <span contenteditable="true">Shopify Development</span>
+    <span contenteditable="true">Discord Community</span>
+    <span contenteditable="true">Email Automation</span>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <div class="logo" style="margin-bottom:12px;"><span class="dot"></span><span contenteditable="true">Gul Ahmed</span></div>
+    <p style="color:var(--muted); font-size:13.5px; max-width:280px;" contenteditable="true">Freelance growth partner for social media, automation, and community management.</p>
+  </div>
+  <div>
+    <h5>Quick Links</h5>
+    <ul><li><a href="#portfolio">Portfolio</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul>
+  </div>
+  <div>
+    <h5>Get in Touch</h5>
+    <ul><li contenteditable="true">you@email.com</li><li contenteditable="true">WhatsApp: +92 3XX XXXXXXX</li></ul>
+  </div>
+</footer>
+<div class="foot-bottom">
+  <span contenteditable="true">Copyright © 2026 Gul Ahmed. All rights reserved.</span>
+  <div class="social-row">
+    <span contenteditable="true">Upwork</span><span contenteditable="true">Fiverr</span><span contenteditable="true">LinkedIn</span><span contenteditable="true">Instagram</span>
+  </div>
+</div>
+
+<script>
+document.addEventListener('click', function(e){
+  const shot = e.target.closest('.shot');
+  if(shot && !e.target.closest('.card-del') && !e.target.closest('.star-btn')){ shot.querySelector('.file-input').click(); return; }
+
+  const delBtn = e.target.closest('.card-del'); if(delBtn){ delBtn.closest('.card').remove(); return; }
+  const starBtn = e.target.closest('.star-btn'); if(starBtn){ starBtn.closest('.card').classList.toggle('featured'); return; }
+  const testDel = e.target.closest('.test-del'); if(testDel){ testDel.closest('.test-card').remove(); return; }
+
+  const addTest = e.target.closest('.add-test');
+  if(addTest){
+    addTest.insertAdjacentHTML('beforebegin', `<div class="test-card"><button class="test-del editor-only">×</button><div class="test-quote" contenteditable="true">"Add a real client quote here."</div><div class="test-name" contenteditable="true">Client Name</div><div class="test-role" contenteditable="true">Project / Platform</div></div>`);
+    return;
+  }
+
+  const addCard = e.target.closest('.add-card');
+  if(addCard){
+    addCard.insertAdjacentHTML('beforebegin', `<div class="card" data-cat="ads">
+      <div class="card-top"><div class="dots"><span></span><span></span><span></span></div><div class="card-tag" contenteditable="true">Category</div><button class="star-btn" title="Feature">★</button><button class="card-del editor-only" title="Remove">×</button></div>
+      <div class="shot"><img class="shot-img" alt="" hidden><div class="shot-placeholder"><span>+ Add screenshot</span></div><input type="file" accept="image/*" class="file-input" hidden></div>
+      <div class="card-body"><div class="card-title" contenteditable="true">Client name — Platform</div><div class="card-note" contenteditable="true">Short result or note.</div></div>
+    </div>`);
+    return;
+  }
+
+  const tabBtn = e.target.closest('.tab-btn');
+  if(tabBtn){
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    tabBtn.classList.add('active');
+    const f = tabBtn.dataset.filter;
+    document.querySelectorAll('#portfolioGrid .card').forEach(c=>{
+      const match = f === 'all' || c.dataset.cat === f;
+      if(!match){ c.classList.add('hide'); }
+      else { c.classList.remove('hide'); if(c.classList.contains('more-item') && !document.getElementById('loadMoreBtn').dataset.expanded){ c.classList.add('hide'); } }
+    });
+    return;
+  }
+
+  if(e.target.closest('#loadMoreBtn')){
+    document.querySelectorAll('.more-item').forEach(c=>c.classList.remove('hide'));
+    document.getElementById('loadMoreBtn').dataset.expanded = "1";
+    document.getElementById('loadMoreBtn').style.display='none';
+    return;
+  }
+  if(e.target.closest('#printBtn')){ window.print(); return; }
+  if(e.target.closest('#exportBtn')){ exportPage(); return; }
+});
+
+document.addEventListener('change', function(e){
+  if(e.target.matches('.file-input')){
+    const file = e.target.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      const shot = e.target.closest('.shot');
+      const img = shot.querySelector('img');
+      img.src = ev.target.result; img.removeAttribute('hidden');
+      shot.classList.add('has-img');
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+function exportPage(){
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.card').forEach(c=>{ if(!c.querySelector('.shot.has-img')) c.remove(); });
+  clone.querySelectorAll('.star-btn').forEach(btn=>{
+    const card = btn.closest('.card');
+    if(card && card.classList.contains('featured')){ btn.removeAttribute('title'); btn.style.pointerEvents='none'; }
+    else btn.remove();
+  });
+  clone.querySelectorAll('.file-input').forEach(el=>el.remove());
+  clone.querySelectorAll('.editor-only').forEach(el=>el.remove());
+  clone.querySelectorAll('.more-item, .hide').forEach(el=>el.classList.remove('hide','more-item'));
+  clone.querySelectorAll('#loadMoreBtn').forEach(el=>el.remove());
+  clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'index.html';
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
